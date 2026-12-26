@@ -30,6 +30,22 @@ const SUPPORTS = {
 function getContainersData() {
   return [
     {
+      id: 'experience',
+      label: ['EXPERI', 'ENCE'],
+      color: C.navy,
+      ink: '#FFFFFF',
+      size: 'std',
+      pos: [190, 614, 115],
+      rot: [0.2, 0.3, 0.32],
+      card: {
+        eb: '08 / Experience',
+        h: 'Work <em>experience.</em>',
+        chips: ['Ankle Gaming', 'EY GDS Intern', 'Vibrantiq', 'DropAlert'],
+        scrollTo: '#experience',
+        cta: 'View Experience ↓',
+      },
+    },
+    {
       id: 'process',
       label: ['PROCESS'],
       color: C.ivory,
@@ -1144,7 +1160,7 @@ export default function Hero() {
         Pick a container ↓
       </div>
       <div ref={eyebrowRef} className="depot-eyebrow">
-        Dheeraj’s Depot · 7 Containers · 2026
+        Dheeraj’s Depot · 8 Containers · 2026
       </div>
 
       <div ref={cardRef} className="depot-card" aria-live="polite" />

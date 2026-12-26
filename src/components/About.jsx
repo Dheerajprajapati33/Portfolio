@@ -113,7 +113,7 @@ export default function About() {
               </div>
               <div className="col-span-2 rounded-2xl border border-[#E8D5C4] bg-white p-4 text-center shadow-2xs dark:border-slate-800 dark:bg-[#141622]/80 sm:col-span-1">
                 <p className="text-2xl font-bold text-[#1F2E5C] dark:text-[#8FC3E6]">Full Stack</p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">MERN &amp; Modern UI</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Web &amp; App Developer</p>
               </div>
             </div>
           </motion.div>

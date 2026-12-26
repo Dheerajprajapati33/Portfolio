@@ -6,7 +6,7 @@ export const profile = {
   aboutShort:
     'I am passionate about coding, learning, and building exciting projects. As a creative thinker and problem solver, I thrive on tackling challenges and developing innovative solutions.',
   aboutLong: [
-    'I am a passionate software engineer dedicated to continuous learning and growth. I thrive on solving complex problems and creating efficient solutions that enhance user experiences. My expertise spans full stack development, where I specialize in building responsive, interactive, and user-friendly interfaces.',
+    'I am a passionate full stack web and app developer dedicated to continuous learning and growth. I thrive on solving complex problems and creating efficient solutions that enhance user experiences. My expertise spans full-stack web and app development, where I specialize in building responsive, interactive, and user-friendly interfaces.',
     'I am committed to delivering excellence in every project I undertake, ensuring that my work not only meets but exceeds expectations. Feel free to reach out if you would like to connect or collaborate!',
   ],
   phone: '+91 7007498699',
@@ -51,6 +51,33 @@ export const techBadges = [
   'Firebase',
   'Git & GitHub',
   'REST APIs',
+];
+
+export const experiences = [
+  {
+    role: 'React Native App Developer (Frontend & Backend)',
+    company: 'Ankle Gaming Private Limited',
+    period: 'Aug 2026 – Present',
+    location: 'On-site',
+    current: true,
+    projects: ['Vibrantiq', 'DropAlert', 'Astro', 'ReadyGo', 'JeevanSafar'],
+    highlights: [
+      'Built and maintained cross-platform mobile applications using React Native for Vibrantiq, DropAlert, and Astro.',
+      'Developed and integrated backend services, APIs, and database logic for DropAlert, ReadyGo, and JeevanSafar.',
+    ],
+  },
+  {
+    role: 'Full Stack Web Developer Intern',
+    company: 'Edunet Foundation — EY GDS — AICTE',
+    period: 'Feb 2025 – Mar 2025',
+    location: 'Remote',
+    current: false,
+    liveUrl: '',
+    highlights: [
+      'Selected for the EY GDS Next Gen Internship and worked on MERN Stack development under industry mentors.',
+      'Built and presented a real-world project while attending AI, Web Development and UI/UX masterclasses.',
+    ],
+  },
 ];
 
 export const education = [

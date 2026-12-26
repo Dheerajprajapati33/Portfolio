@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext';
 const navLinks = [
   { label: 'Home', hash: '#home' },
   { label: 'About', hash: '#about' },
+  { label: 'Experience', hash: '#experience' },
   { label: 'Skills', hash: '#skills' },
   { label: 'Projects', hash: '#projects' },
   { label: 'Contact', hash: '#contact' },

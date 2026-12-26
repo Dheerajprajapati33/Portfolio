@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
@@ -16,6 +17,7 @@ function HomePage() {
     <main>
       <Hero />
       <About />
+      <Experience />
       <Skills />
       <Projects />
       <Contact />
@@ -48,6 +50,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs font-medium text-slate-600 dark:text-slate-400 sm:gap-6">
                 <a href="/#home" className="transition hover:text-[#E27657]">Home</a>
                 <a href="/#about" className="transition hover:text-[#E27657]">About</a>
+                <a href="/#experience" className="transition hover:text-[#E27657]">Experience</a>
                 <a href="/#skills" className="transition hover:text-[#E27657]">Skills</a>
                 <a href="/#projects" className="transition hover:text-[#E27657]">Projects</a>
                 <a href="/#contact" className="transition hover:text-[#E27657]">Contact</a>
