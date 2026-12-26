@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo X";
+  src: url("https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q8EsLydOxI.woff2") format("woff2");
+  font-weight: 800 900;
+  font-stretch: 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FAF3EB;
+    color: #1F2E5C;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: #141622;
+    color: #F6EDE1;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Poppins', sans-serif;
+  }
+}
+
+/* Smooth ambient background (no grid boxes) */
+.bg-depot-ambient {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(226, 118, 87, 0.09), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(224, 169, 59, 0.08), transparent 70%);
+}
+
+.dark .bg-depot-ambient {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(226, 118, 87, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(143, 195, 230, 0.07), transparent 70%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF3EB;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #141622;
+}
+::-webkit-scrollbar-thumb {
+  background: #DEC4B3;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2D3248;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E27657;
+}
+
+/* Depot 3D Hero styles */
+.depot-stage {
+  --bg: #E27657;
+  --word: #F6EDE1;
+  --ui: #FFFFFF;
+  --accent: #F0653F;
+  --k: 1px;
+  --n: 1px;
+  --rail: 73px;
+  --wordFS: 120px;
+  --wordX: 0px;
+  --wordB: 0px;
+  --wordH: 200px;
+  background: var(--bg);
+  color: var(--ui);
+  font-family: "Manrope", "Poppins", system-ui, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.dark .depot-stage {
+  --bg: #241918;
+  --word: rgba(246, 237, 225, 0.9);
+}
+
+.depot-word {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--wordH);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.depot-word span {
+  position: absolute;
+  left: var(--wordX);
+  bottom: var(--wordB);
+  font-family: "Archivo X", "Manrope", sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: var(--wordFS);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--word);
+  white-space: nowrap;
+}
+
+.depot-pill {
+  position: absolute;
+  z-index: 5;
+  right: calc(34 * var(--n));
+  top: calc(var(--rail) + 22 * var(--n));
+  height: max(26px, calc(30 * var(--n)));
+  padding: 0 calc(14 * var(--n));
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: max(11px, calc(10 * var(--n)));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.depot-pill.away {
+  opacity: 0 !important;
+}
+
+.depot-eyebrow {
+  position: absolute;
+  z-index: 5;
+  left: calc(35 * var(--n));
+  bottom: calc(14 * var(--n));
+  font-weight: 800;
+  font-size: max(11px, calc(10 * var(--n)));
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.depot-card {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 calc(42 * var(--c));
+  --c: 1px;
+}
+
+.depot-card > * {
+  opacity: 0;
+  transform: translateY(calc(10 * var(--c)));
+  transition: opacity 0.28s ease-out, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.depot-card.on > * {
+  opacity: 1;
+  transform: none;
+}
+
+.depot-card.on > *:nth-child(2) { transition-delay: 0.06s; }
+.depot-card.on > *:nth-child(3) { transition-delay: 0.12s; }
+.depot-card.on > *:nth-child(4) { transition-delay: 0.18s; }
+
+.depot-card .eb {
+  font-weight: 800;
+  font-size: max(10px, calc(12 * var(--c)));
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.depot-card h2 {
+  font-family: "Manrope", "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: max(18px, calc(40 * var(--c)));
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-top: calc(10 * var(--c));
+  color: #ffffff;
+}
+
+.depot-card h2 em {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  font-size: 1.08em;
+}
+
+.depot-card p {
+  font-weight: 500;
+  font-size: max(11px, calc(15 * var(--c)));
+  line-height: 1.5;
+  margin-top: calc(10 * var(--c));
+  max-width: calc(440 * var(--c));
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.depot-card .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(7 * var(--c));
+  margin-top: calc(12 * var(--c));
+}
+
+.depot-card .chips span {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: calc(4 * var(--c)) calc(11 * var(--c));
+  font-weight: 700;
+  font-size: max(10px, calc(12 * var(--c)));
+  color: #ffffff;
+}
+
+.depot-card .actions {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--c));
+  margin-top: calc(12 * var(--c));
+}
+
+.depot-card .mail {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: max(5px, calc(7 * var(--c))) calc(16 * var(--c));
+  min-height: 24px;
+  font-weight: 800;
+  font-size: max(11px, calc(13 * var(--c)));
+  cursor: pointer;
+  border: 0;
+  transition: opacity 0.2s ease;
+}
+
+.depot-card .mail:hover {
+  opacity: 0.9;
+}
+
+.depot-card .ghost-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  padding: max(5px, calc(7 * var(--c))) calc(14 * var(--c));
+  min-height: 24px;
+  font-weight: 700;
+  font-size: max(11px, calc(12 * var(--c)));
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.depot-card .ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.depot-card.tight h2 {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.depot-card.tight p,
+.depot-card.tight .chips,
+.depot-card.tight .actions {
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depot-card > * {
+    transition: none;
+  }
+}
