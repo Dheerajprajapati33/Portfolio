@@ -11,7 +11,7 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react';
-import { LinkedInIcon, InstagramIcon } from './BrandIcons';
+import { LinkedInIcon } from './BrandIcons';
 import { profile } from '../data/portfolioData';
 
 export default function Contact() {
@@ -23,7 +23,6 @@ export default function Contact() {
     { icon: Mail, href: `mailto:${profile.email}`, label: 'Email' },
     { icon: Phone, href: profile.telHref, label: 'Phone' },
     { icon: LinkedInIcon, href: profile.socials.linkedin, label: 'LinkedIn' },
-    { icon: InstagramIcon, href: profile.socials.instagram, label: 'Instagram' },
   ];
 
   const handleSubmit = async (e) => {
